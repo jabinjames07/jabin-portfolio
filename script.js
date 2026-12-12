@@ -1482,6 +1482,16 @@ const found = event.target.closest(
             }
         });
 
+        panel.addEventListener("click", event => {
+            if (
+                window.matchMedia("(pointer: coarse)").matches &&
+                index !== activeIndex
+            ) {
+                event.preventDefault();
+                activate(index);
+            }
+        });
+
         panel.addEventListener("focus", () => {
             activate(index);
         });
