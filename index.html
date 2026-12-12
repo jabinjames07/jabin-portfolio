@@ -514,91 +514,187 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     </div>
 
     
-<div class="accordion-gallery" id="certificateAccordion">
+    <div class="certificate-carousel" id="certificateCarousel"
+         role="region" aria-roledescription="carousel"
+         aria-label="Certificates and achievements" tabindex="0">
+        <div class="certificate-carousel__layout">
+            <button class="certificate-carousel__arrow" id="certificatePrevious"
+                    type="button" aria-label="Previous certificate" disabled>
+                <span aria-hidden="true">←</span>
+            </button>
 
-    <a class="ag-panel" href="certificate/CRACKATHON.jpg"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/CRACKATHON.jpg" alt="CRACKATHON certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">CRACKATHON</span>
-        </span>
-        <span class="ag-panel__number">01</span>
-    </a>
+            <div class="certificate-carousel__stage" id="certificateStage">
+                <div class="certificate-carousel__track" id="certificateTrack">
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="1 of 7: CRACKATHON">
+                        <a class="certificate-card" href="certificate/CRACKATHON.jpg"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full CRACKATHON certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/CRACKATHON.jpg"
+                                     alt="CRACKATHON certificate"
+                                     fetchpriority="high">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">01 / PARTICIPATION</span>
+                                    <h3>CRACKATHON</h3>
+                                    <p>Participation in CRACKATHON, hosted at Providence College of Engineering.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/GIFTY.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/GIFTY.png" alt="GIFTY certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">GIFTY</span>
-        </span>
-        <span class="ag-panel__number">02</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="2 of 7: GIFTY 2.0" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/GIFTY.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full GIFTY 2.0 certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/GIFTY.png"
+                                     alt="GIFTY-2.0 certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">02 / PARTICIPATION</span>
+                                    <h3>GIFTY 2.0</h3>
+                                    <p>Recognized for taking part in GIFTY-2.0 at IEEE Informatyka 6.0.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/RAG%20CHATBOT.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/RAG%20CHATBOT.png" alt="RAG CHATBOT certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">RAG CHATBOT</span>
-        </span>
-        <span class="ag-panel__number">03</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="3 of 7: RAG CHATBOT" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/RAG%20CHATBOT.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full RAG CHATBOT certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/RAG%20CHATBOT.png"
+                                     alt="RAG CHATBOT certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">03 / BUILD & LEARN</span>
+                                    <h3>RAG CHATBOT</h3>
+                                    <p>Built the first RAG chatbot as part of the IEEE-led Informatyka 6.0 event.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/ROBOROOTS.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/ROBOROOTS.png" alt="ROBOROOTS certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">ROBOROOTS</span>
-        </span>
-        <span class="ag-panel__number">04</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="4 of 7: ROBOROOTS" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/ROBOROOTS.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full ROBOROOTS certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/ROBOROOTS.png"
+                                     alt="ROBOROOTS certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">04 / ROBOTICS</span>
+                                    <h3>ROBOROOTS</h3>
+                                    <p>Explored robotics fundamentals through ROBOROOTS: Roadmap to Robotics.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/ROS.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/ROS.png" alt="ROS certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">ROS</span>
-        </span>
-        <span class="ag-panel__number">05</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="5 of 7: ROS 2 & NVIDIA Omniverse" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/ROS.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full ROS certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/ROS.png"
+                                     alt="AI Meets Robotics ROS 2 certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">05 / AI & ROBOTICS</span>
+                                    <h3>ROS 2 & NVIDIA OMNIVERSE</h3>
+                                    <p>Joined AI Meets Robotics: Getting Started with Physical AI using ROS 2.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/SHIP%20BEFORE%20U%20GRADUATE.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/SHIP%20BEFORE%20U%20GRADUATE.png" alt="SHIP BEFORE U GRADUATE certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">SHIP BEFORE U GRADUATE</span>
-        </span>
-        <span class="ag-panel__number">06</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="6 of 7: SHIP BEFORE YOU GRADUATE" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/SHIP%20BEFORE%20U%20GRADUATE.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full Ship Before You Graduate certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/SHIP%20BEFORE%20U%20GRADUATE.png"
+                                     alt="Ship Before You Graduate certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">06 / PARTICIPATION</span>
+                                    <h3>SHIP BEFORE YOU GRADUATE</h3>
+                                    <p>Participated in the Ship Before You Graduate program at Informatyka 6.0.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
 
-    <a class="ag-panel" href="certificate/SPECTRA%20X.png"
-       target="_blank" rel="noopener noreferrer">
-        <img src="certificate/SPECTRA%20X.png" alt="SPECTRA X certificate">
-        <span class="ag-panel__overlay"></span>
-        <span class="ag-panel__label">
-            <span class="ag-panel__bar"></span>
-            <span class="ag-panel__text">SPECTRA X</span>
-        </span>
-        <span class="ag-panel__number">07</span>
-    </a>
+                    <article class="certificate-slide" aria-roledescription="slide"
+                             aria-label="7 of 7: SPECTRAX" aria-hidden="true" inert>
+                        <a class="certificate-card" href="certificate/SPECTRA%20X.png"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View full SPECTRAX certificate">
+                            <div class="certificate-card__image">
+                                <img src="certificate/SPECTRA%20X.png"
+                                     alt="SPECTRAX certificate" loading="lazy">
+                            </div>
+                            <div class="certificate-card__details">
+                                <div class="certificate-card__copy">
+                                    <span class="certificate-card__eyebrow">07 / TECHNOLOGY</span>
+                                    <h3>SPECTRAX</h3>
+                                    <p>Explored advanced MMW detection and imaging techniques at SPECTRAX.</p>
+                                </div>
+                                <span class="certificate-card__action" aria-hidden="true">
+                                    VIEW CERTIFICATE <span>↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
 
-</div>
+            <button class="certificate-carousel__arrow" id="certificateNext"
+                    type="button" aria-label="Next certificate">
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
 
+        <div class="certificate-carousel__pagination" id="certificatePagination"
+             role="group" aria-label="Choose a certificate"></div>
+    </div>
 
     <div class="certificate-footer">
         <span>LEARN. PARTICIPATE. BUILD. REPEAT.</span>
-        <span>07 SELECTED MILESTONES ↗</span>
+        <span>DRAG OR SWIPE TO EXPLORE ↔</span>
     </div>
 
 </section>

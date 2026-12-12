@@ -1452,66 +1452,311 @@ const found = event.target.closest(
 })();
 
 /* ==========================================
-   CERTIFICATE ACCORDION INTERACTION
+   CERTIFICATE CARD CAROUSEL
 ========================================== */
 
 (() => {
-    const gallery = document.querySelector("#certificateAccordion");
-    if (!gallery) return;
+    const carousel = document.querySelector("#certificateCarousel");
+    if (!carousel) return;
 
-    const panels = [...gallery.querySelectorAll(".ag-panel")];
-    if (!panels.length) return;
+    const stage = carousel.querySelector("#certificateStage");
+    const track = carousel.querySelector("#certificateTrack");
+    const pagination = carousel.querySelector("#certificatePagination");
+    const previousButton = carousel.querySelector("#certificatePrevious");
+    const nextButton = carousel.querySelector("#certificateNext");
+    const slides = track
+        ? [...track.querySelectorAll(".certificate-slide")]
+        : [];
 
-    let activeIndex = Math.min(2, panels.length - 1);
+    if (!stage || !track || !pagination || !slides.length) return;
 
-    function activate(index) {
-        activeIndex = index;
+    const autoplayDelay = 5600;
+    const interactionResumeDelay = 9000;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeIndex = 0;
+    let autoplayDirection = 1;
+    let autoplayTimer = null;
+    let resumeTimer = null;
+    let interactionPaused = false;
+    let isHovered = false;
+    let dragState = null;
+    let suppressCardClick = false;
 
-        panels.forEach((panel, i) => {
-            const active = i === activeIndex;
+    const dots = slides.map((slide, index) => {
+        const title = slide.querySelector("h3").textContent.trim();
+        const dot = document.createElement("button");
 
-            panel.classList.toggle("is-active", active);
-            panel.setAttribute("aria-current", active ? "true" : "false");
-        });
-    }
+        dot.type = "button";
+        dot.className = "certificate-carousel__dot";
+        dot.setAttribute(
+            "aria-label",
+            `Go to certificate ${String(index + 1).padStart(2, "0")}: ${title}`
+        );
+        dot.dataset.index = String(index);
+        pagination.append(dot);
 
-    panels.forEach((panel, index) => {
-        panel.addEventListener("mouseenter", () => {
-            if (window.matchMedia("(hover: hover)").matches) {
-                activate(index);
-            }
-        });
-
-        panel.addEventListener("click", event => {
-            if (
-                window.matchMedia("(pointer: coarse)").matches &&
-                index !== activeIndex
-            ) {
-                event.preventDefault();
-                activate(index);
-            }
-        });
-
-        panel.addEventListener("focus", () => {
-            activate(index);
-        });
-
-        panel.addEventListener("keydown", event => {
-            let nextIndex = activeIndex;
-
-            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-                nextIndex = (activeIndex + 1) % panels.length;
-            } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-                nextIndex = (activeIndex - 1 + panels.length) % panels.length;
-            } else {
-                return;
-            }
-
-            event.preventDefault();
-            activate(nextIndex);
-            panels[nextIndex].focus();
-        });
+        return dot;
     });
 
-    activate(activeIndex);
+    function clearAutoplay() {
+        window.clearTimeout(autoplayTimer);
+        autoplayTimer = null;
+    }
+
+    function scheduleAutoplay(delay = autoplayDelay) {
+        clearAutoplay();
+
+        if (
+            reducedMotion.matches ||
+            document.hidden ||
+            isHovered ||
+            interactionPaused ||
+            dragState
+        ) {
+            return;
+        }
+
+        autoplayTimer = window.setTimeout(() => {
+            if (activeIndex === slides.length - 1) {
+                autoplayDirection = -1;
+            } else if (activeIndex === 0) {
+                autoplayDirection = 1;
+            }
+
+            setActiveSlide(activeIndex + autoplayDirection);
+            scheduleAutoplay();
+        }, delay);
+    }
+
+    function pauseAfterInteraction() {
+        clearAutoplay();
+        window.clearTimeout(resumeTimer);
+        interactionPaused = true;
+        resumeTimer = window.setTimeout(() => {
+            interactionPaused = false;
+            scheduleAutoplay();
+        }, interactionResumeDelay);
+    }
+
+    function setActiveSlide(index) {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        track.style.transition = "";
+        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+
+        if (
+            slides.some((slide, slideIndex) =>
+                slideIndex !== activeIndex &&
+                slide.contains(document.activeElement)
+            )
+        ) {
+            carousel.focus({ preventScroll: true });
+        }
+
+        slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === activeIndex;
+            slide.inert = !isActive;
+            slide.setAttribute("aria-hidden", String(!isActive));
+        });
+
+        dots.forEach((dot, dotIndex) => {
+            if (dotIndex === activeIndex) {
+                dot.setAttribute("aria-current", "true");
+            } else {
+                dot.removeAttribute("aria-current");
+            }
+        });
+
+        if (previousButton) {
+            previousButton.disabled = activeIndex === 0;
+        }
+
+        if (nextButton) {
+            nextButton.disabled = activeIndex === slides.length - 1;
+        }
+    }
+
+    function navigateBy(offset) {
+        const nextIndex = Math.max(
+            0,
+            Math.min(activeIndex + offset, slides.length - 1)
+        );
+
+        if (nextIndex !== activeIndex) {
+            setActiveSlide(nextIndex);
+        }
+    }
+
+    pagination.addEventListener("click", event => {
+        const dot = event.target.closest(".certificate-carousel__dot");
+        if (!dot) return;
+
+        setActiveSlide(Number(dot.dataset.index));
+    });
+
+    if (previousButton) {
+        previousButton.addEventListener("click", () => navigateBy(-1));
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener("click", () => navigateBy(1));
+    }
+
+    carousel.addEventListener("click", event => {
+        if (
+            suppressCardClick &&
+            event.target.closest(".certificate-card")
+        ) {
+            event.preventDefault();
+            event.stopPropagation();
+            suppressCardClick = false;
+            return;
+        }
+
+        pauseAfterInteraction();
+    }, true);
+
+    carousel.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            pauseAfterInteraction();
+            navigateBy(-1);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            pauseAfterInteraction();
+            navigateBy(1);
+        }
+    });
+
+    carousel.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+            isHovered = true;
+            clearAutoplay();
+        }
+    });
+
+    carousel.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse") {
+            isHovered = false;
+            scheduleAutoplay();
+        }
+    });
+
+    stage.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) {
+            return;
+        }
+
+        pauseAfterInteraction();
+        dragState = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            lastX: event.clientX,
+            lastTime: performance.now(),
+            deltaX: 0,
+            velocity: 0,
+            isDragging: false
+        };
+    });
+
+    stage.addEventListener("pointermove", event => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+        const deltaX = event.clientX - dragState.startX;
+        const deltaY = event.clientY - dragState.startY;
+
+        if (
+            !dragState.isDragging &&
+            Math.abs(deltaX) > 8 &&
+            Math.abs(deltaX) > Math.abs(deltaY)
+        ) {
+            dragState.isDragging = true;
+            stage.classList.add("is-dragging");
+            track.style.transition = "none";
+            stage.setPointerCapture(event.pointerId);
+        } else if (
+            !dragState.isDragging &&
+            Math.abs(deltaY) > 10 &&
+            Math.abs(deltaY) > Math.abs(deltaX)
+        ) {
+            dragState = null;
+            return;
+        }
+
+        if (!dragState.isDragging) return;
+
+        event.preventDefault();
+
+        const now = performance.now();
+        const elapsed = Math.max(1, now - dragState.lastTime);
+        const instantVelocity = (event.clientX - dragState.lastX) / elapsed;
+        dragState.velocity =
+            dragState.velocity * 0.35 + instantVelocity * 0.65;
+        dragState.deltaX = deltaX;
+        dragState.lastX = event.clientX;
+        dragState.lastTime = now;
+
+        const atEdge =
+            (activeIndex === 0 && deltaX > 0) ||
+            (activeIndex === slides.length - 1 && deltaX < 0);
+        const resistedDelta = atEdge ? deltaX * 0.32 : deltaX;
+
+        track.style.transform =
+            `translate3d(calc(-${activeIndex * 100}% + ${resistedDelta}px), 0, 0)`;
+    });
+
+    function finishDrag(event, cancelled = false) {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+        const finishedDrag = dragState;
+        dragState = null;
+        stage.classList.remove("is-dragging");
+
+        if (finishedDrag.isDragging && !cancelled) {
+            const projectedDistance =
+                finishedDrag.deltaX + finishedDrag.velocity * 180;
+            const distanceThreshold = stage.clientWidth * 0.18;
+            let steps = Math.round(
+                Math.abs(projectedDistance) / stage.clientWidth
+            );
+
+            if (
+                Math.abs(projectedDistance) >= distanceThreshold ||
+                Math.abs(finishedDrag.velocity) >= 0.55
+            ) {
+                steps = Math.max(1, steps);
+            }
+
+            steps = Math.min(2, steps);
+            suppressCardClick = true;
+            window.setTimeout(() => {
+                suppressCardClick = false;
+            }, 0);
+
+            if (steps > 0) {
+                const direction = projectedDistance < 0 ? 1 : -1;
+                navigateBy(direction * steps);
+            } else {
+                setActiveSlide(activeIndex);
+            }
+        } else {
+            setActiveSlide(activeIndex);
+        }
+
+        scheduleAutoplay(interactionResumeDelay);
+    }
+
+    stage.addEventListener("pointerup", event => finishDrag(event));
+    stage.addEventListener("pointercancel", event => finishDrag(event, true));
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            clearAutoplay();
+        } else {
+            scheduleAutoplay();
+        }
+    });
+
+    setActiveSlide(activeIndex);
+    scheduleAutoplay();
 })();
